@@ -1,0 +1,158 @@
+type Customer {
+
+  id: ID!
+
+  name: String!
+
+  email: String!
+
+  phone: String!
+}
+
+
+type Account {
+
+  id: ID!
+
+  customerId: Int!
+
+  accountNumber: String!
+
+  type: String!
+
+  balance: Float!
+}
+
+
+type Transaction {
+
+  id: ID!
+
+  accountId: Int!
+
+  type: String!
+
+  amount: Float!
+
+  createdAt: String!
+}
+
+
+type DeleteResponse {
+
+  message: String!
+}
+
+
+type Query {
+
+  # =========================
+  # CUSTOMER
+  # =========================
+
+  customer(id: ID!): Customer
+
+  customers: [Customer]
+
+
+  # =========================
+  # ACCOUNT
+  # =========================
+
+  account(id: ID!): Account
+
+  accounts: [Account]
+
+
+  # =========================
+  # TRANSACTION
+  # =========================
+
+  transaction(id: ID!): Transaction
+
+  transactions: [Transaction]
+}
+
+
+type Mutation {
+
+  # =========================
+  # CUSTOMER
+  # =========================
+
+  createCustomer(
+
+    name: String!
+
+    email: String!
+
+    phone: String!
+
+  ): Customer
+
+
+  updateCustomer(
+
+    id: ID!
+
+    name: String!
+
+    email: String!
+
+    phone: String!
+
+  ): Customer
+
+
+  deleteCustomer(
+
+    id: ID!
+
+  ): DeleteResponse
+
+
+  # =========================
+  # ACCOUNT
+  # =========================
+
+  createAccount(
+
+    customerId: Int!
+
+    type: String!
+
+    balance: Float!
+
+  ): Account
+
+
+  updateAccount(
+
+    id: ID!
+
+    type: String!
+
+  ): Account
+
+
+  deleteAccount(
+
+    id: ID!
+
+  ): DeleteResponse
+
+
+  # =========================
+  # TRANSACTION
+  # =========================
+
+  createTransaction(
+
+    accountId: Int!
+
+    type: String!
+
+    amount: Float!
+
+  ): Transaction
+}
